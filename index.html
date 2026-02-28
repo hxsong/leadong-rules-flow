@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品部跨部门协同工作流 | Executive Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#60A5FA',
+                        cta: '#F97316',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        /* Tooltip Styles */
+        .tooltip-container {
+            position: relative;
+        }
+        .tooltip-content {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: max-content;
+            max-width: 400px; 
+            padding: 1.5rem;
+            background: rgba(30, 41, 59, 0.98);
+            color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1rem;
+        }
+        /* Arrow */
+        .tooltip-content::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: rgba(30, 41, 59, 0.98) transparent transparent transparent;
+        }
+        .tooltip-container:hover .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Lists in tooltips */
+        .tooltip-content ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+        }
+        .tooltip-content ol {
+            list-style-type: decimal;
+            padding-left: 1.25rem;
+        }
+        .tooltip-content li {
+            margin-bottom: 0.25rem;
+        }
+        .tooltip-content strong {
+            color: #60A5FA; /* secondary color */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-primary tracking-tight">Product<span class="text-dark">Flow</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#principles" class="text-gray-600 hover:text-primary transition-colors text-sm font-medium">核心原则</a>
+                    <a href="#process" class="text-gray-600 hover:text-primary transition-colors text-sm font-medium">全生命周期流程</a>
+                    <a href="#sync" class="text-gray-600 hover:text-primary transition-colors text-sm font-medium">同步机制</a>
+                    <a href="#rules" class="text-gray-600 hover:text-primary transition-colors text-sm font-medium">保障规则</a>
+                </div>
+                <div>
+                    <a href="#process" class="bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-blue-500/30">
+                        开始浏览
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
+            <div class="absolute top-20 right-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-primary text-xs font-semibold tracking-wide uppercase mb-6 animate-fade-in-up">
+                Executive Presentation
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-dark mb-6 leading-tight animate-fade-in-up delay-100">
+                产品部跨部门<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">协同工作流</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto animate-fade-in-up delay-200">
+                串联上游业务与下游研发，打造核心价值导向的标准化闭环。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up delay-300">
+                <a href="#principles" class="bg-primary hover:bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:-translate-y-1">
+                    探索核心原则
+                </a>
+                <a href="#process" class="bg-white hover:bg-gray-50 text-dark border border-gray-200 px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-sm hover:shadow-md">
+                    查看完整流程
+                </a>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center animate-fade-in-up delay-300 opacity-0" style="animation-fill-mode: forwards;">
+                <div class="tooltip-container group cursor-help">
+                    <p class="text-3xl font-bold text-dark">TAPD</p>
+                    <p class="text-sm text-gray-500">唯一载体</p>
+                    <div class="tooltip-content">
+                        <strong>TAPD为需求唯一官方承认载体</strong>，所有准入需求必须在TAPD中与特性、史诗对齐，无法对齐的需组织专项会议探讨新增史诗/特性，未完成对齐的需求一律不纳入。
+                    </div>
+                </div>
+                <div class="tooltip-container group cursor-help">
+                    <p class="text-3xl font-bold text-dark">RICE</p>
+                    <p class="text-sm text-gray-500">量化评分</p>
+                    <div class="tooltip-content">
+                        需求准入遵循RICE评分法：<strong>覆盖面 × 影响力 × 信心 / 投入</strong>。RICE分数低的需求一律让路核心需求，无数据支撑、非核心价值的需求直接驳回。
+                    </div>
+                </div>
+                <div class="tooltip-container group cursor-help">
+                    <p class="text-3xl font-bold text-dark">3天</p>
+                    <p class="text-sm text-gray-500">评估时效</p>
+                    <div class="tooltip-content">
+                        双层评估（解决方案评估+产品经理评估）全程不超过<strong>3个工作日</strong>，最终准入结果同步至所有提报相关方。
+                    </div>
+                </div>
+                <div class="tooltip-container group cursor-help">
+                    <p class="text-3xl font-bold text-dark">100%</p>
+                    <p class="text-sm text-gray-500">评审覆盖</p>
+                    <div class="tooltip-content">
+                        产品经理需独立完成所属产品特性的业务流设计、需求拆分、产品设计，<strong>各阶段产物必须组织内部评审</strong>，关键节点同步上下游部门。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Core Principles -->
+    <section id="principles" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">核心协同原则</h2>
+                <p class="text-lg text-gray-600">六大基石，确保各环节信息流转无断层、责任可追溯</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">聚焦核心价值</h3>
+                    <p class="text-gray-600">所有工作聚焦工作流内核心价值工作，非核心需求需经严格评估。</p>
+                    <div class="tooltip-content">
+                        产品部所有工作聚焦<strong>工作流内核心价值工作</strong>，非核心价值需求/任务需经严格评估后再推进。
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">双层评估准入</h3>
+                    <p class="text-gray-600">遵循“解决方案评估 → 产品经理评估”机制，缺一不可。</p>
+                    <div class="tooltip-content">
+                        需求准入遵循<strong>“解决方案评估→产品经理评估→需求池纳入”</strong> 双层评估机制，缺一不可。
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">TAPD 唯一载体</h3>
+                    <p class="text-gray-600">官方承认的唯一载体，必须与特性/史诗对齐，否则不予纳入。</p>
+                    <div class="tooltip-content">
+                        <strong>TAPD为需求唯一官方承认载体</strong>，所有准入需求必须在TAPD中与特性、史诗对齐，无法对齐的需组织专项会议探讨新增史诗/特性，未完成对齐的需求一律不纳入。
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">独立设计与评审</h3>
+                    <p class="text-gray-600">PM独立完成设计，各阶段产物必须组织内部及跨部门评审。</p>
+                    <div class="tooltip-content">
+                        产品经理需独立完成所属产品特性的<strong>业务流设计、需求拆分、产品设计</strong>，各阶段产物必须组织内部评审，关键节点同步上下游部门。
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">三证与 RICE</h3>
+                    <p class="text-gray-600">需求提报须凭“三证”，准入评估采用 RICE 评分法。</p>
+                    <div class="tooltip-content">
+                        跨部门协同依托既定机制落地：需求准入“三证”制，需求RICE评分法。
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all tooltip-container group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">常态化信息闭环</h3>
+                    <p class="text-gray-600">月度+季度内外部会议机制，实现计划与进度的信息闭环。</p>
+                    <div class="tooltip-content">
+                        建立<strong>月度+季度</strong>常态化内外部会议机制，实现计划回顾、进度同步、规划制定的信息闭环。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Lifecycle Process -->
+    <section id="process" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold tracking-wide uppercase text-sm">Workflow</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mt-2 mb-4">需求全生命周期协同流程</h2>
+                <p class="text-lg text-gray-600">从需求发起到上线迭代的标准化路径</p>
+            </div>
+
+            <!-- Timeline Visualization -->
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gray-200 hidden md:block"></div>
+                
+                <!-- Step 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-16 tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">01. 需求发起与提报</h3>
+                        <p class="text-gray-600 mb-4">上游业务部门发起，必须附带“三证”（原始证据、竞品实锤、损失量化）。</p>
+                        <span class="inline-block bg-white border border-gray-200 rounded-lg px-3 py-1 text-xs font-medium text-gray-500">主体：销售/CSM/市场/解决方案</span>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary rounded-full border-4 border-white shadow-lg flex items-center justify-center text-white font-bold z-10">1</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-semibold text-dark mb-2">关键产出</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                                <li>标准化需求提报单</li>
+                                <li>三证附件</li>
+                                <li>TAPD/工单记录</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Tooltip for Step 1 -->
+                    <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段1：需求发起与标准化提报</h4>
+                        <ul>
+                            <li><strong>提报主体</strong>：销售、CSM、市场、解决方案部等上游业务部门（所有客户/业务需求均由对应业务端发起，禁止无主体的零散需求）；</li>
+                            <li><strong>提报要求</strong>：提报需求时必须附带<strong>“三证”</strong>，缺一不可，避免情绪化/无依据需求：
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>原始证据：客户原始对话、系统截图、调研记录等；</li>
+                                    <li>竞品实锤：竞品对应功能的截图、逻辑说明（若为行业标配需求）；</li>
+                                    <li>损失量化：因缺失该功能导致的客户流失数、商机损失金额、转化率影响等量化数据；</li>
+                                </ul>
+                            </li>
+                            <li><strong>提报渠道</strong>：通过tapd、工单系统统一提报至产品部指定对接人；</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-16 tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-semibold text-dark mb-2">双重评估标准</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-end items-center gap-2">
+                                    <span class="text-sm text-gray-600">解决方案评估</span>
+                                    <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                                </div>
+                                <div class="flex justify-end items-center gap-2">
+                                    <span class="text-sm text-gray-600">产品经理 RICE 评分</span>
+                                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white border-4 border-primary rounded-full shadow-lg flex items-center justify-center text-primary font-bold z-10">2</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">02. 双层评估与准入</h3>
+                        <p class="text-gray-600 mb-4">解决方案部先审业务可行性，产品部再用 RICE 评分定优先级。</p>
+                        <span class="inline-block bg-white border border-gray-200 rounded-lg px-3 py-1 text-xs font-medium text-gray-500">时效：不超过3个工作日</span>
+                    </div>
+                    <!-- Tooltip for Step 2 -->
+                    <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段2：需求双层评估与准入</h4>
+                        <p class="mb-2 text-gray-300">严格遵循补充细则，先<strong>解决方案评估</strong>，再<strong>产品经理评估</strong>，双重评估通过后方可纳入需求池，评估核心围绕<strong>“核心价值、资源匹配、业务必要性”</strong>展开。</p>
+                        <ol>
+                            <li><strong>第一步：解决方案部评估</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>核心动作：评估需求是否贴合行业/客户场景解决方案、是否具备落地的业务可行性、是否与公司战略方向一致；</li>
+                                    <li>输出：《需求解决方案评估报告》（含评估结论：通过/驳回/优化后再审）；</li>
+                                    <li>反馈节点：1个工作日内将评估结果反馈给提报部门和产品经理，优化需求需明确具体优化方向。</li>
+                                </ul>
+                            </li>
+                            <li><strong>第二步：产品经理评估</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>核心动作：结合RICE评分法对需求进行量化打分（覆盖面×影响力×信心/投入），评估需求是否为产品核心价值工作、是否匹配产品Roadmap、资源是否可支撑；</li>
+                                    <li>核心标准：RICE分数低的需求一律让路核心需求，无数据支撑、非核心价值的需求直接驳回；</li>
+                                    <li>输出：《需求产品评估报告》（含RICE评分、优先级判定、评估结论）；</li>
+                                </ul>
+                            </li>
+                            <li><strong>最终准入</strong>：
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>双评估通过：将需求纳入产品部官方需求池，同步标注RICE评分、优先级、对应业务场景；</li>
+                                    <li>任一评估驳回：由产品部对接人向提报部门<strong>书面反馈驳回原因</strong>，并留存记录；</li>
+                                </ul>
+                            </li>
+                            <li><strong>反馈节点</strong>：双层评估全程不超过3个工作日，最终准入结果同步至所有提报相关方。</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-16 tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">03. TAPD 标准化落地</h3>
+                        <p class="text-gray-600 mb-4">准入需求录入 TAPD，与特性、史诗严格对齐，生成唯一需求链接。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white border-4 border-primary rounded-full shadow-lg flex items-center justify-center text-primary font-bold z-10">3</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                         <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                            <p class="text-sm text-blue-800 font-medium">⚠️ 非 TAPD 需求不被承认</p>
+                            <p class="text-xs text-blue-600 mt-1">所有线下沟通、口头需求均无效</p>
+                        </div>
+                    </div>
+                    <!-- Tooltip for Step 3 -->
+                    <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段3：需求TAPD标准化落地</h4>
+                        <p class="mb-2 text-gray-300">为确保需求成为跨部门协同的统一依据，所有准入需求必须完成TAPD标准化录入，贴合补充细则“非TAPD需求不被承认”的要求。</p>
+                        <ul>
+                            <li><strong>核心动作</strong>：产品经理将准入需求录入TAPD，严格与现有<strong>特性、史诗</strong>进行对齐，明确需求归属；</li>
+                            <li><strong>特殊情况处理</strong>：若需求无法与现有特性/史诗对齐，产品部放入未对齐的需求列表中，在季度末工作日内<strong>组织专项会议</strong>，探讨是否新增史诗/特性，未达成新增共识的需求，从需求池中剔除；</li>
+                            <li><strong>TAPD录入要求</strong>：需完整填写需求信息（含三证、RICE评分、优先级、预期交付时间），关联对应产品Roadmap里程碑；</li>
+                            <li><strong>同步/反馈节点</strong>：需求在TAPD落地后，将<strong>TAPD需求链接</strong>同步至上游提报部门和下游研发部门，实现需求信息跨部门统一查看。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-16 tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-semibold text-dark mb-2">产物清单</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1" dir="rtl">
+                                <li>业务流图 (BPD)</li>
+                                <li>产品需求文档 (PRD)</li>
+                                <li>高保真原型</li>
+                                <li>ER图 (ERD)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white border-4 border-primary rounded-full shadow-lg flex items-center justify-center text-primary font-bold z-10">4</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">04. 产品设计与评审</h3>
+                        <p class="text-gray-600 mb-4">内部评审 + 跨部门评审（业务+技术），定稿后更新 TAPD 作为研发依据。</p>
+                        <span class="inline-block bg-white border border-gray-200 rounded-lg px-3 py-1 text-xs font-medium text-gray-500">核心：评审闭环</span>
+                    </div>
+                     <!-- Tooltip for Step 4 -->
+                     <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段4：产品设计与跨部门评审</h4>
+                        <p class="mb-2 text-gray-300">产品经理基于TAPD中已对齐的需求，开展产品设计工作，各阶段产物强制评审，确保设计成果贴合业务需求、具备技术落地性。</p>
+                        <ul>
+                            <li><strong>产品设计动作</strong>：产品经理独立完成所属产品特性的<strong>业务流（BPD）设计、需求拆分、详细功能设计、核心逻辑规则制定</strong>，输出PRD、高保真原型、ER图（ERD）等产物；</li>
+                            <li><strong>内部评审</strong>：产品部组织内部评审（产品负责人、同组产品经理），对设计产物进行审核，优化不合理设计；</li>
+                            <li><strong>跨部门评审</strong>：内部评审通过后，<strong>组织上下游跨部门评审</strong>（上游：需求提报部门、解决方案/销售负责人；下游：研发、测试、质量负责人），收集业务端和技术端的修改意见；</li>
+                            <li><strong>设计定稿</strong>：结合跨部门评审意见优化设计产物，最终定稿后在TAPD中更新最新版本，作为研发落地的唯一依据；</li>
+                            <li><strong>反馈节点</strong>：评审意见需在TAPD中逐条记录，产品经理明确<strong>意见采纳情况及原因</strong>，同步至所有评审参与方；设计定稿后同步至TAPD，实现设计成果跨部门同步。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-16 tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">05. 研发落地协同</h3>
+                        <p class="text-gray-600 mb-4">进度每日同步，变更走流程，上线前组织跨部门评审。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white border-4 border-primary rounded-full shadow-lg flex items-center justify-center text-primary font-bold z-10">5</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-semibold text-dark mb-2">协同机制</h4>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    <span>每日：TAPD 进度同步</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    <span>每周：向业务部门汇报</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    <span>变更：必须提交申请</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Tooltip for Step 5 -->
+                     <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段5：研发落地跨部门协同</h4>
+                        <p class="mb-2 text-gray-300">此阶段为产品部与下游研发、测试、运维、质量部门的核心协同环节。</p>
+                        <ol>
+                            <li><strong>前期协同：目标与计划对齐</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>产品部与研发部门提前半月同步月度计划目标。</li>
+                                    <li>研发部门制定研发计划、测试部门制定测试用例，均在TAPD中录入并关联对应需求，产品部审核确认；</li>
+                                </ul>
+                            </li>
+                            <li><strong>中期协同：进度同步与问题解决</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>产品经理作为跨部门对接人，每日/隔日在TAPD中同步研发进度，针对研发过程中的需求疑问、技术难点，及时组织专项沟通会；</li>
+                                    <li>若需变更需求，必须在TAPD中提交<strong>需求变更申请</strong>，组织产品、研发、业务提报部门评估变更影响，变更申请通过后方可落地，禁止无流程的临时需求变更；</li>
+                                    <li>产品部每周向上游业务部门同步1次研发进度，告知核心节点、潜在风险及应对方案；</li>
+                                </ul>
+                            </li>
+                            <li><strong>后期协同：测试与上线评审</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>测试、质量部门完成功能、性能、安全测试后，组织跨部门上线评审（产品、研发、运维、销售/解决方案负责人），评估是否具备上线条件；</li>
+                                    <li>评审通过后，运维部门按部署方案完成上线，产品部同步在TAPD中标记需求<strong>“已上线”</strong>；</li>
+                                </ul>
+                            </li>
+                            <li><strong>反馈节点</strong>：研发过程中的所有问题、需求变更结果、上线评审结论均在TAPD中记录，同步至所有跨部门参与方；上线前1个工作日，产品部向上游业务部门告知<strong>正式上线时间</strong>。</li>
+                        </ol>
+                    </div>
+                </div>
+
+                 <!-- Step 6 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between tooltip-container group">
+                    <div class="md:w-5/12 order-2 md:order-1 text-right pr-8">
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-semibold text-dark mb-2">反馈来源</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1" dir="rtl">
+                                <li>销售/CSM 客户反馈</li>
+                                <li>研发/运维 技术反馈</li>
+                                <li>上线后7日总结报告</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white border-4 border-primary rounded-full shadow-lg flex items-center justify-center text-primary font-bold z-10">6</div>
+                    <div class="md:w-5/12 order-2 md:order-3 pl-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">06. 上线反馈与迭代</h3>
+                        <p class="text-gray-600 mb-4">收集全链路反馈，评估是否成为新迭代需求，形成闭环。</p>
+                    </div>
+                     <!-- Tooltip for Step 6 -->
+                     <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">阶段6：上线后反馈与迭代</h4>
+                        <p class="mb-2 text-gray-300">需求落地并非协同点，产品部需收集全链路反馈，形成<strong>“需求-落地-反馈-迭代”</strong>的闭环，持续优化产品。</p>
+                        <ul>
+                            <li><strong>反馈收集</strong>：
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>上游业务端：收集销售、CSM、市场部门的客户使用反馈、业务落地问题（如功能不贴合场景、客户体验差等）；</li>
+                                    <li>下游技术端：收集研发、测试、运维部门的技术反馈（如功能存在潜在BUG、性能优化空间、运维难度等）；</li>
+                                </ul>
+                            </li>
+                            <li><strong>反馈评估</strong>：产品经理将收集的反馈在TAPD中记录，按原有双层评估+RICE评分法进行评估，判定是否成为<strong>新的迭代需求</strong>；</li>
+                            <li><strong>迭代落地</strong>：若评估为有效迭代需求，按本工作流<strong>阶段1-5</strong>重新推进，纳入产品Roadmap；若为无效反馈，明确原因并反馈给对应提报方；</li>
+                            <li><strong>反馈节点</strong>：产品部在功能上线后7个工作日内，输出《产品上线后反馈总结报告》，同步至全跨部门参与方，明确迭代需求及推进计划。</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Sync Mechanism -->
+    <section id="sync" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">常态化信息同步</h2>
+                <p class="text-lg text-gray-600">内部先复盘，外部再同步</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Monthly -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-lg transition-shadow tooltip-container group cursor-pointer">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-dark">月度同步</h3>
+                        <span class="bg-blue-100 text-primary text-xs font-bold px-3 py-1 rounded-full">TACTICAL</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center flex-shrink-0 font-bold text-gray-400">01</div>
+                            <div>
+                                <h4 class="font-bold text-dark">内部复盘</h4>
+                                <p class="text-sm text-gray-500 mb-1">时间：当月最后一天</p>
+                                <p class="text-gray-600 text-sm">回顾计划完成情况，制定下月计划。</p>
+                            </div>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200 ml-6"></div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 font-bold text-primary">02</div>
+                            <div>
+                                <h4 class="font-bold text-dark">外部同步</h4>
+                                <p class="text-sm text-gray-500 mb-1">时间：次月第一天</p>
+                                <p class="text-gray-600 text-sm">同步上下游，确认下月计划，TAPD 更新。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tooltip for Monthly -->
+                    <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">月度信息同步（聚焦：需求计划与完成情况）</h4>
+                        <ol>
+                            <li><strong>月度内部复盘会议</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>时间：<strong>当月最后一天</strong>（产品部内部召开）；</li>
+                                    <li>参与方：产品负责人、所有产品经理；</li>
+                                    <li>核心议程：回顾本月需求计划完成情况（TAPD中数据为准）、分析未完成需求的原因、制定下个月的需求计划（明确优先级、交付节点、对应产品特性）；</li>
+                                    <li>输出：《产品部月度需求复盘与计划报告》。</li>
+                                </ul>
+                            </li>
+                            <li><strong>月度外部同步会议</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>时间：<strong>次月第一天</strong>（产品部组织跨部门召开）；</li>
+                                    <li>参与方：产品部、上游业务部门（销售、CSM、市场、解决方案）、下游研发部门（研发、测试、运维、质量）；</li>
+                                    <li>核心议程：同步上月需求计划完成情况、未完成原因及应对方案、发布下个月需求计划、收集跨部门意见并确认共识；</li>
+                                    <li>反馈节点：会议结束后1个工作日内，将会议纪要及确认后的下月需求计划同步至所有参与方，在TAPD中更新下月计划节点。</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Quarterly -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-lg transition-shadow tooltip-container group cursor-pointer">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-dark">季度同步</h3>
+                        <span class="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">STRATEGIC</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center flex-shrink-0 font-bold text-gray-400">01</div>
+                            <div>
+                                <h4 class="font-bold text-dark">内部复盘</h4>
+                                <p class="text-sm text-gray-500 mb-1">时间：当季度倒数三天</p>
+                                <p class="text-gray-600 text-sm">回顾特性/史诗，规划下季度 RoadMap。</p>
+                            </div>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200 ml-6"></div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0 font-bold text-purple-600">02</div>
+                            <div>
+                                <h4 class="font-bold text-dark">外部同步</h4>
+                                <p class="text-sm text-gray-500 mb-1">时间：次季度第一天</p>
+                                <p class="text-gray-600 text-sm">签订季度 OKR 握手协议，对齐战略目标。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tooltip for Quarterly -->
+                    <div class="tooltip-content">
+                        <h4 class="text-lg font-bold mb-2 border-b border-gray-700 pb-1">季度信息同步（聚焦：特性/史诗完成情况与长期规划）</h4>
+                        <ol>
+                            <li><strong>季度内部复盘会议</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>时间：<strong>当季度倒数三天</strong>（产品部内部召开）；</li>
+                                    <li>参与方：产品负责人、所有产品经理；</li>
+                                    <li>核心议程：回顾本季度产品特性完成情况、分析特性落地中的问题、更新下季度产品特性、进一步优化/新增产品史诗（贴合产品Roadmap）；</li>
+                                    <li>输出：《产品部季度特性复盘与规划报告》、更新后的产品史诗/特性清单。</li>
+                                </ul>
+                            </li>
+                            <li><strong>季度外部同步会议</strong>
+                                <ul style="list-style-type: circle; margin-left: 1rem; color: #94A3B8;">
+                                    <li>时间：<strong>次季度第一天</strong>（产品部组织跨部门召开）；</li>
+                                    <li>参与方：产品部、上游业务部门、下游研发部门、公司战略/产品委员会相关负责人；</li>
+                                    <li>核心议程：同步上季度特性完成情况、发布下季度特性计划及史诗更新内容、对齐跨部门季度协同目标（如销售签约目标、研发落地目标）、签订季度OKR握手协议（产品&销售、产品&研发）；</li>
+                                    <li>反馈节点：会议结束后1个工作日内，将会议纪要、更新后的特性/史诗清单、季度OKR握手协议同步至所有参与方，在TAPD中更新季度产品规划。</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Rules -->
+    <section id="rules" class="py-24 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">核心保障红线</h2>
+                <p class="text-lg text-gray-400">五大规则，杜绝推诿与混乱</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors tooltip-container group cursor-help">
+                    <h3 class="text-xl font-bold text-cta mb-2">RICE 强制应用</h3>
+                    <p class="text-gray-300 text-sm">资源冲突时，低分需求必须让路，杜绝“嗓门大优先”。</p>
+                    <div class="tooltip-content">
+                        产品部与研发部门的资源冲突时，<strong>RICE分数低的需求必须让路</strong>，无论需求提出者是谁，杜绝“嗓门大优先”。
+                    </div>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors tooltip-container group cursor-help">
+                    <h3 class="text-xl font-bold text-cta mb-2">TAPD 操作规范</h3>
+                    <p class="text-gray-300 text-sm">所有信息在 TAPD 完成，线下信息一律无效。</p>
+                    <div class="tooltip-content">
+                        所有需求、计划、设计产物、评审意见、进度更新、问题记录均需在TAPD中完成，<strong>线下信息一律无效</strong>，产品部指定专人负责TAPD内容审核。
+                    </div>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors tooltip-container group cursor-help">
+                    <h3 class="text-xl font-bold text-cta mb-2">评审闭环</h3>
+                    <p class="text-gray-300 text-sm">关键节点必须有邮件确认共识，否则不得进入下一阶段。</p>
+                    <div class="tooltip-content">
+                        产品设计、研发上线等关键节点的跨部门评审，<strong>必须有邮件确认共识</strong>，未完成评审的产物不得进入下一阶段。
+                    </div>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors tooltip-container group cursor-help">
+                    <h3 class="text-xl font-bold text-cta mb-2">反馈时效</h3>
+                    <p class="text-gray-300 text-sm">所有提报、评估、咨询需在 1-3 个工作日内反馈。</p>
+                    <div class="tooltip-content">
+                        所有跨部门的需求提报、评估结果、意见咨询，均需在<strong>1-3个工作日内反馈</strong>，无合理原因逾期反馈的，纳入部门协同绩效考核。
+                    </div>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors tooltip-container group cursor-help">
+                    <h3 class="text-xl font-bold text-cta mb-2">唯一接口人</h3>
+                    <p class="text-gray-300 text-sm">各部门指定唯一核心对接人，避免信息混乱。</p>
+                    <div class="tooltip-content">
+                        产品部与各上游业务部门、下游研发部门均指定<strong>唯一核心对接人</strong>，避免多对多沟通导致的信息混乱，对接人负责本部门的需求传递、反馈收集、信息同步。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold text-white tracking-tight">Product<span class="text-primary">Flow</span></span>
+                <p class="text-gray-500 text-sm mt-1">产品部跨部门协同工作流标准文档</p>
+            </div>
+            <div class="text-gray-500 text-sm">
+                &copy; 2026 Product Department. Internal Use Only.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
